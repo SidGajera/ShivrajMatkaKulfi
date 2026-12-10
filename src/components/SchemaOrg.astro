@@ -1,0 +1,156 @@
+---
+import { SURAT_OUTLETS, type OutletLocation } from '../data/outlets';
+import type { KulfiItem } from '../data/menu';
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+interface Props {
+  pageType: 'home' | 'outlets' | 'menu' | 'product' | 'catering' | 'about';
+  product?: KulfiItem;
+  breadcrumbs?: BreadcrumbItem[];
+}
+
+const { pageType, product, breadcrumbs } = Astro.props;
+
+const siteBase =
+  Astro.site?.toString().replace(/\/+$/, '') ?? 'https://shivrajmatkakulfi.in';
+
+const buildOpeningHours = (outlet: OutletLocation) => {
+  const opens = outlet.hours.includes('11:00 AM')
+    ? '11:00'
+    : outlet.hours.includes('11:30 AM')
+      ? '11:30'
+      : '12:00';
+  const closes =
+    outlet.closingTime === '1:00 AM'
+      ? '01:00'
+      : outlet.closingTime === '12:30 AM'
+        ? '00:30'
+        : '23:30';
+
+  return [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: [
+        'Monday',
+        'Tuesday',
+        'Wednesday',
+        'Thursday',
+        'Friday',
+        'Saturday',
+        'Sunday',
+      ],
+      opens,
+      closes,
+    },
+  ];
+};
+
+const buildOutletEntity = (outlet: OutletLocation) => ({
+  '@type': ['IceCreamShop', 'LocalBusiness'],
+  '@id': `${siteBase}/outlets#${outlet.id}`,
+  name: outlet.name,
+  url: `${siteBase}/outlets`,
+  telephone: outlet.phone,
+  priceRange: '₹',
+  servesCuisine: 'Indian Artisanal Kulfi & Dairy Desserts',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: outlet.landmarkAddress,
+    addressLocality: 'Surat',
+    addressRegion: 'GJ',
+    addressCountry: 'IN',
+  },
+  geo: {
+    '@type': 'GeoCoordinates',
+    latitude: outlet.lat,
+    longitude: outlet.lng,
+  },
+  openingHoursSpecification: buildOpeningHours(outlet),
+  hasMap: outlet.googleMapsUrl,
+  parentOrganization: {
+    '@id': `${siteBase}/#organization`,
+  },
+});
+
+const schemas: Record<string, unknown>[] = [];
+
+if (pageType === 'home' || pageType === 'outlets') {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': `${siteBase}/#organization`,
+    name: 'Shivraj Matka Kulfi',
+    url: siteBase,
+    foundingDate: '1986',
+    foundingLocation: {
+      '@type': 'Place',
+      name: 'Surat, Gujarat, India',
+    },
+    sameAs: ['https://www.instagram.com/ShivrajMatkaKulfii/'],
+    department: SURAT_OUTLETS.map(buildOutletEntity),
+  });
+
+  SURAT_OUTLETS.forEach((outlet) => {
+    schemas.push({
+      '@context': 'https://schema.org',
+      ...buildOutletEntity(outlet),
+    });
+  });
+}
+
+if (pageType === 'product' && product) {
+  const imageUrl = new URL(product.image.src, siteBase).toString();
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${siteBase}/menu/${product.slug}#product`,
+    name: product.name,
+    description: `${product.tagline} ${product.description}`,
+    category: product.category,
+    image: [imageUrl],
+    brand: {
+      '@type': 'Brand',
+      name: 'Shivraj Matka Kulfi',
+    },
+    url: `${siteBase}/menu/${product.slug}`,
+    additionalProperty: [
+      {
+        '@type': 'PropertyValue',
+        name: 'Key Ingredients',
+        value: product.ingredients.join(', '),
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Available Pack Sizes',
+        value: product.packSizes.join(', '),
+      },
+      {
+        '@type': 'PropertyValue',
+        name: 'Sugar-Free',
+        value: product.isSugarFree ? 'Yes' : 'No',
+      },
+    ],
+  });
+}
+
+if (breadcrumbs && breadcrumbs.length > 0) {
+  schemas.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: crumb.name,
+      item: `${siteBase}${crumb.path.startsWith('/') ? crumb.path : `/${crumb.path}`}`,
+    })),
+  });
+}
+---
+
+{schemas.map((schema) => (
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+))}

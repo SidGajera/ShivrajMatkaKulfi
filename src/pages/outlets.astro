@@ -1,0 +1,227 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SchemaOrg from '../components/SchemaOrg.astro';
+import { SURAT_OUTLETS } from '../data/outlets';
+
+const mainHub = SURAT_OUTLETS.find((o) => o.isWholesaleHub) ?? SURAT_OUTLETS[0];
+const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
+---
+
+<BaseLayout
+  title="Outlets in Surat — Shivraj Matka Kulfi"
+  description="Find Shivraj Matka Kulfi across Surat, Gujarat: Aai Mata Chowk (Main Wholesale & Late-Night Hub till 1:00 AM), Narayan Nagar (Singanpor Road), Katargam, Yogi Chowk, and Kadodara."
+  canonicalPath="/outlets"
+>
+  <SchemaOrg
+    slot="head"
+    pageType="outlets"
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Outlets', path: '/outlets' },
+    ]}
+  />
+  <!-- Header -->
+  <section class="border-b border-hairline bg-sand py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl space-y-4">
+        <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+          Surat Store Locator &middot; 5 Locations
+        </p>
+        <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso">
+          Visit Our Surat Outlets
+        </h1>
+        <p class="text-base text-bark leading-relaxed">
+          Fresh daily matka, roll-cut, and stick batches are dispatched from our Aai Mata Chowk kitchen to five neighborhood counters across Surat. Walk in late at night or call ahead for dry-ice family pack pickup.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Hub Featured Block: Aai Mata Chowk -->
+  <section class="border-b border-hairline py-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <article class="border border-hairline bg-sand p-6 sm:p-8 lg:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+              Main Wholesale &amp; Late-Night Hub
+            </span>
+            <span class="text-hairline">&middot;</span>
+            <span class="text-xs uppercase tracking-wider font-semibold text-saffron-text tabular-nums">
+              Open Till {mainHub.closingTime}
+            </span>
+          </div>
+          <span class="text-xs uppercase tracking-wider text-espresso font-semibold border border-hairline bg-cream px-2.5 py-1 rounded-[4px]">
+            Retail + Wholesale Dispatch
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6 items-start">
+          <div class="lg:col-span-6 space-y-4">
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso">
+              {mainHub.name}
+            </h2>
+            <p class="text-sm sm:text-base text-bark leading-relaxed">
+              Our central Surat retail flagship and wholesale dispatch hub on Aai Mata Road. Handles late-night family walk-ins until 1:00 AM, bulk wedding crate pick-ups, and thermocol dry-ice travel packing.
+            </p>
+            <div class="flex flex-wrap gap-3 pt-2">
+              <a
+                href={`tel:${mainHub.phone.replace(/\s+/g, '')}`}
+                class="btn-primary tabular-nums"
+              >
+                Call {mainHub.phone}
+              </a>
+              <a
+                href={mainHub.googleMapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary bg-cream"
+              >
+                Open in Google Maps
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6">
+            <dl class="divide-y divide-hairline border-t border-b border-hairline bg-cream px-5 text-sm">
+              <div class="py-3.5 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-semibold">Landmark</dt>
+                <dd class="col-span-2 text-espresso leading-relaxed">
+                  {mainHub.landmarkAddress}
+                </dd>
+              </div>
+              <div class="py-3.5 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-semibold">Daily Hours</dt>
+                <dd class="col-span-2 text-espresso font-semibold tabular-nums">
+                  {mainHub.hours}
+                </dd>
+              </div>
+              <div class="py-3.5 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-semibold">Closing Time</dt>
+                <dd class="col-span-2 text-terracotta font-semibold tabular-nums">
+                  {mainHub.closingTime} (Late-Night Counter)
+                </dd>
+              </div>
+              <div class="py-3.5 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-semibold">Phone / WhatsApp</dt>
+                <dd class="col-span-2 text-espresso tabular-nums">
+                  <a
+                    href={`tel:${mainHub.phone.replace(/\s+/g, '')}`}
+                    class="hover:text-terracotta underline-offset-2 hover:underline"
+                  >
+                    {mainHub.phone}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Remaining 4 Neighborhood Outlets -->
+  <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="pb-6 border-b border-hairline mb-8">
+      <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+        Neighborhood Counters
+      </p>
+      <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
+        Narayan Nagar, Katargam, Yogi Chowk &amp; Kadodara
+      </h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline">
+      {neighborhoodOutlets.map((outlet) => (
+        <article class="border-r border-b border-hairline bg-cream p-6 sm:p-8 flex flex-col justify-between">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline">
+              <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+                {outlet.area}
+              </span>
+              <span
+                class:list={[
+                  'text-[11px] uppercase tracking-wider font-semibold border border-hairline px-2 py-0.5 rounded-[4px] tabular-nums',
+                  outlet.isLateNight ? 'text-saffron-text bg-sand' : 'text-bark bg-sand',
+                ]}
+              >
+                Closes {outlet.closingTime}
+              </span>
+            </div>
+
+            <h3 class="font-serif text-2xl font-semibold text-espresso mt-4">
+              {outlet.name}
+            </h3>
+
+            <dl class="mt-5 divide-y divide-hairline border-t border-b border-hairline text-sm">
+              <div class="py-3 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-medium">Landmark</dt>
+                <dd class="col-span-2 text-espresso leading-relaxed">
+                  {outlet.landmarkAddress}
+                </dd>
+              </div>
+              <div class="py-3 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-medium">Hours</dt>
+                <dd class="col-span-2 text-espresso font-semibold tabular-nums">
+                  {outlet.hours}
+                </dd>
+              </div>
+              <div class="py-3 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-medium">Call Counter</dt>
+                <dd class="col-span-2 text-espresso tabular-nums">
+                  <a
+                    href={`tel:${outlet.phone.replace(/\s+/g, '')}`}
+                    class="font-semibold text-terracotta hover:underline"
+                  >
+                    {outlet.phone}
+                  </a>
+                </dd>
+              </div>
+              <div class="py-3 grid grid-cols-3 gap-3">
+                <dt class="text-bark font-medium">Coordinates</dt>
+                <dd class="col-span-2 text-bark text-xs tabular-nums">
+                  {outlet.lat.toFixed(4)}&deg; N, {outlet.lng.toFixed(4)}&deg; E
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-hairline flex flex-wrap gap-3">
+            <a
+              href={outlet.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Google Maps Directions
+            </a>
+            <a
+              href={`tel:${outlet.phone.replace(/\s+/g, '')}`}
+              class="btn-secondary tabular-nums"
+            >
+              Call Branch
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Dry-Ice Packing Notice -->
+    <div class="mt-12 bg-sand border border-hairline p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-2 max-w-2xl">
+        <p class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+          Outstation &amp; Travel Carry
+        </p>
+        <h2 class="font-serif text-2xl font-semibold text-espresso">
+          Packing kulfi for travel outside Surat?
+        </h2>
+        <p class="text-sm text-bark leading-relaxed">
+          All five branches pack thermocol travel boxes with food-grade dry ice to hold earthen matkas and stick kulfis frozen solid for 4 to 6 hours without a freezer.
+        </p>
+      </div>
+      <a href="/menu" class="btn-secondary bg-cream shrink-0">
+        Explore Menu &amp; Pack Sizes
+      </a>
+    </div>
+  </section>
+</BaseLayout>

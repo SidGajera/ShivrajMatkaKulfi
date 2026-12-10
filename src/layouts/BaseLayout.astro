@@ -1,0 +1,334 @@
+---
+import '../styles/global.css';
+import { SURAT_OUTLETS } from '../data/outlets';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath: string;
+}
+
+const { title, description, canonicalPath } = Astro.props;
+
+const siteBase = Astro.site?.toString().replace(/\/+$/, '') ?? 'https://shivrajmatkakulfi.in';
+const normalizedCanonical = canonicalPath.startsWith('/') ? canonicalPath : `/${canonicalPath}`;
+const canonicalUrl = `${siteBase}${normalizedCanonical}`;
+
+const currentPath =
+  Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+
+const navItems = [
+  { label: 'Home', href: '/' },
+  { label: 'Menu', href: '/menu' },
+  { label: 'Outlets', href: '/outlets' },
+  { label: 'Catering & Wholesale', href: '/catering-wholesale' },
+  { label: 'Our Story', href: '/about' },
+];
+
+const isActive = (href: string): boolean => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content="Shivraj Matka Kulfi" />
+    <meta name="theme-color" content="#FAF6F0" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <slot name="head" />
+  </head>
+  <body class="bg-cream text-espresso font-sans selection:bg-saffron/20 selection:text-espresso">
+    <!-- Sticky Header -->
+    <header class="sticky top-0 z-40 bg-cream border-b border-hairline">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <a
+          href="/"
+          class="flex flex-col leading-none group focus:outline-none focus-visible:ring-2 focus-visible:ring-terracotta rounded-[4px]"
+        >
+          <span class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-espresso">
+            Shivraj Matka Kulfi
+          </span>
+          <span class="text-[11px] uppercase tracking-[0.18em] text-bark mt-1 tabular-nums">
+            Est. 1986 &middot; Surat, Gujarat
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-7">
+          {navItems.map((item) => {
+            const active = isActive(item.href);
+            return (
+              <a
+                href={item.href}
+                aria-current={active ? 'page' : undefined}
+                class:list={[
+                  'text-sm font-medium py-1.5 border-b-2 transition-colors',
+                  active
+                    ? 'text-terracotta border-terracotta font-semibold'
+                    : 'text-bark border-transparent hover:text-espresso hover:border-hairline',
+                ]}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <!-- Primary Header CTA + Mobile Menu Trigger -->
+        <div class="flex items-center gap-3">
+          <a href="/outlets" class="btn-primary hidden sm:inline-flex">
+            Find Outlet
+          </a>
+
+          <button
+            id="mobile-menu-open"
+            type="button"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-hairline bg-cream text-espresso hover:bg-sand transition-colors cursor-pointer"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer (Solid Cream, Hairline Borders, Zero Shadows/Blur) -->
+    <div
+      id="mobile-drawer"
+      class="fixed inset-0 z-50 hidden lg:hidden"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Mobile Navigation"
+    >
+      <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-espresso/45"></div>
+      <aside class="fixed top-0 right-0 bottom-0 w-full max-w-xs bg-cream border-l border-hairline flex flex-col">
+        <div class="h-20 px-5 border-b border-hairline flex items-center justify-between">
+          <div class="flex flex-col leading-none">
+            <span class="font-serif text-lg font-semibold text-espresso">Shivraj</span>
+            <span class="text-[11px] uppercase tracking-[0.16em] text-bark mt-1 tabular-nums">
+              Est. 1986 &middot; Surat
+            </span>
+          </div>
+          <button
+            id="mobile-menu-close"
+            type="button"
+            aria-label="Close navigation menu"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-[4px] border border-hairline bg-cream text-espresso hover:bg-sand transition-colors cursor-pointer"
+          >
+            <svg
+              class="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.75"
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav aria-label="Mobile Navigation Links" class="flex-1 overflow-y-auto px-5 py-2">
+          <ul class="divide-y divide-hairline">
+            {navItems.map((item) => {
+              const active = isActive(item.href);
+              return (
+                <li>
+                  <a
+                    href={item.href}
+                    aria-current={active ? 'page' : undefined}
+                    class:list={[
+                      'flex items-center justify-between py-4 text-base transition-colors',
+                      active
+                        ? 'text-terracotta font-semibold'
+                        : 'text-espresso hover:text-terracotta',
+                    ]}
+                  >
+                    <span>{item.label}</span>
+                    {active && (
+                      <span class="text-xs uppercase tracking-[0.14em] text-saffron-text font-semibold">
+                        Current
+                      </span>
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </nav>
+
+        <div class="p-5 border-t border-hairline bg-sand space-y-3">
+          <a href="/outlets" class="btn-primary w-full text-center">
+            Find Outlet
+          </a>
+          <p class="text-xs text-bark leading-relaxed tabular-nums">
+            Open daily across Surat &middot; Up to 1:00 AM
+          </p>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Shared Footer -->
+    <footer class="bg-sand border-t border-hairline mt-16">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-hairline">
+          <!-- Brand Summary -->
+          <div class="md:col-span-4 space-y-4">
+            <div>
+              <p class="font-serif text-2xl font-semibold text-espresso">
+                Shivraj Matka Kulfi
+              </p>
+              <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mt-1 tabular-nums">
+                Crafted in Surat Since 1986
+              </p>
+            </div>
+            <p class="text-sm text-bark leading-relaxed max-w-sm">
+              Handcrafted matka kulfi, roll-cut medallions, and Punjabi stick kulfis made daily from slow-reduced pure buffalo milk, Kashmiri saffron, and roasted nuts.
+            </p>
+            <div class="pt-1">
+              <a
+                href="https://www.instagram.com/ShivrajMatkaKulfii/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-2 text-sm font-semibold text-espresso hover:text-terracotta border-b border-hairline hover:border-terracotta pb-0.5 transition-colors"
+              >
+                <svg
+                  class="w-4 h-4 text-terracotta"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="4" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="0.75" fill="currentColor" />
+                </svg>
+                <span>@ShivrajMatkaKulfii</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Surat Branch Summary -->
+          <div class="md:col-span-5">
+            <h2 class="font-serif text-base font-semibold text-espresso mb-3">
+              Surat Branches
+            </h2>
+            <ul class="divide-y divide-hairline border-t border-b border-hairline">
+              {SURAT_OUTLETS.map((branch) => (
+                <li class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                  <span class="font-medium text-espresso">
+                    {branch.area}
+                    {branch.isWholesaleHub && (
+                      <span class="ml-1.5 text-[11px] uppercase tracking-wider text-saffron-text font-semibold">
+                        Main Hub
+                      </span>
+                    )}
+                  </span>
+                  <span class="text-bark text-xs tabular-nums text-right">
+                    {branch.hours.replace(' (Daily)', '')}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <!-- Quick Navigation -->
+          <div class="md:col-span-3">
+            <h2 class="font-serif text-base font-semibold text-espresso mb-3">
+              Explore
+            </h2>
+            <ul class="divide-y divide-hairline border-t border-b border-hairline text-sm">
+              {navItems.map((item) => (
+                <li>
+                  <a
+                    href={item.href}
+                    class="flex items-center min-h-[44px] py-2 text-bark hover:text-terracotta transition-colors"
+                  >
+                    {item.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+
+        <!-- Legal, FSSAI & Origin Line -->
+        <div class="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-bark">
+          <p class="tabular-nums">
+            &copy; 1986–2026 Shivraj Matka Kulfi, Surat, Gujarat. All rights reserved.
+          </p>
+          <p class="tabular-nums">
+            FSSAI Reg. No. 10724XXXXXXXXX (Placeholder) &middot; Pure Dairy Craft
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      const openBtn = document.getElementById('mobile-menu-open');
+      const closeBtn = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const backdrop = document.getElementById('mobile-drawer-backdrop');
+
+      const setDrawerOpen = (isOpen: boolean) => {
+        if (!drawer || !openBtn) return;
+        if (isOpen) {
+          drawer.classList.remove('hidden');
+          openBtn.setAttribute('aria-expanded', 'true');
+          document.body.style.overflow = 'hidden';
+          closeBtn?.focus();
+        } else {
+          drawer.classList.add('hidden');
+          openBtn.setAttribute('aria-expanded', 'false');
+          document.body.style.overflow = '';
+          openBtn.focus();
+        }
+      };
+
+      openBtn?.addEventListener('click', () => setDrawerOpen(true));
+      closeBtn?.addEventListener('click', () => setDrawerOpen(false));
+      backdrop?.addEventListener('click', () => setDrawerOpen(false));
+
+      document.addEventListener('keydown', (event: KeyboardEvent) => {
+        if (event.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+          setDrawerOpen(false);
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,439 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SchemaOrg from '../components/SchemaOrg.astro';
+import { BRAND_IMAGES } from '../data/menu';
+import { CATERING_PACKAGES } from '../data/craft';
+import { SURAT_OUTLETS } from '../data/outlets';
+
+const mainHub = SURAT_OUTLETS.find((o) => o.isWholesaleHub) ?? SURAT_OUTLETS[0];
+const waDigits = mainHub.whatsapp.replace(/[^0-9]/g, '');
+---
+
+<BaseLayout
+  title="Catering & Wholesale — Shivraj Matka Kulfi | Surat"
+  description="Live terracotta matka kulfi counters for Surat weddings, insulated dry-ice bulk transport boxes, MOQ guidelines, and wholesale stockist supply from Aai Mata Chowk."
+  canonicalPath="/catering-wholesale"
+>
+  <SchemaOrg
+    slot="head"
+    pageType="catering"
+    breadcrumbs={[
+      { name: 'Home', path: '/' },
+      { name: 'Catering & Wholesale', path: '/catering-wholesale' },
+    ]}
+  />
+  <!-- Hero -->
+  <section class="border-b border-hairline bg-sand py-12 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6 space-y-5">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+            Wedding Planners, Caterers &amp; Retail Stockists
+          </p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso leading-[1.1]">
+            Live Terracotta Matka Counters &amp; Bulk Wholesale
+          </h1>
+          <p class="text-base text-bark leading-relaxed">
+            Built for Surat wedding receptions, corporate functions, and South Gujarat trade partners. Every catering and wholesale batch dispatches from our Aai Mata Chowk hub in temperature-controlled or dry-ice insulated transport boxes.
+          </p>
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#catering-inquiry" class="btn-primary">
+              Submit Event or Trade Inquiry
+            </a>
+            <a href="/menu" class="btn-secondary bg-cream">
+              View Flavor Menu
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <figure class="border border-hairline bg-cream p-3">
+            <Image
+              src={BRAND_IMAGES.platterSpread}
+              alt="Assortment platter of Shivraj stick kulfis garnished with cashews, almonds, and pistachios"
+              width={900}
+              height={600}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-auto aspect-[3/2] object-cover block"
+              widths={[600, 1000]}
+              sizes="(max-width: 1024px) 100vw, 50vw"
+            />
+            <figcaption class="pt-3 mt-3 border-t border-hairline flex justify-between text-xs text-bark">
+              <span>Live Counter &amp; Bulk Assortments</span>
+              <span class="tabular-nums">MOQ: 25 Boxes &middot; 150 Event Servings</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Matka Setups, Insulated Transport & MOQ Guidelines -->
+  <section class="border-b border-hairline py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <div>
+        <div class="pb-6 border-b border-hairline mb-8">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+            Formats &amp; Minimum Order Quantities
+          </p>
+          <h2 class="font-serif text-3xl font-semibold text-espresso mt-1">
+            Catering &amp; Wholesale Programs
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 border-t border-l border-hairline">
+          {CATERING_PACKAGES.map((pkg) => (
+            <article class="border-r border-b border-hairline bg-cream p-6 flex flex-col justify-between">
+              <div class="space-y-4">
+                <div class="pb-3 border-b border-hairline flex items-baseline justify-between gap-2">
+                  <span class="text-xs uppercase tracking-wider text-saffron-text font-semibold tabular-nums">
+                    MOQ: {pkg.minimumOrder}
+                  </span>
+                  <span class="text-xs font-semibold text-espresso tabular-nums">
+                    {pkg.rateNote}
+                  </span>
+                </div>
+                <h3 class="font-serif text-2xl font-semibold text-espresso">
+                  {pkg.name}
+                </h3>
+                <p class="text-xs uppercase tracking-wider text-terracotta font-semibold">
+                  {pkg.idealFor}
+                </p>
+                <p class="text-sm text-bark leading-relaxed">
+                  {pkg.servingDetail}
+                </p>
+              </div>
+              <div class="pt-5 mt-6 border-t border-hairline">
+                <a href="#catering-inquiry" class="btn-secondary w-full text-center">
+                  Request Quote
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Operational Specs Table -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 border-t border-l border-hairline">
+        <div class="border-r border-b border-hairline bg-sand p-6 sm:p-8 space-y-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+            Live Counter Specification
+          </p>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">
+            Terracotta Matka &amp; Roll-Cut Station
+          </h3>
+          <ul class="divide-y divide-hairline border-t border-b border-hairline text-sm">
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Setup Footprint</span>
+              <span class="text-bark tabular-nums">6 ft &times; 3 ft table space</span>
+            </li>
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Cooling Method</span>
+              <span class="text-bark">Ice-salt brass barrel + insulated box</span>
+            </li>
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Serving Ware</span>
+              <span class="text-bark">Fired clay kulhads &amp; wooden spoons</span>
+            </li>
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Booking Window</span>
+              <span class="text-bark tabular-nums">Minimum 48 hours prior</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="border-r border-b border-hairline bg-sand p-6 sm:p-8 space-y-4">
+          <p class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+            Logistics &amp; Trade MOQs
+          </p>
+          <h3 class="font-serif text-2xl font-semibold text-espresso">
+            Insulated Bulk Transport &amp; Stockists
+          </h3>
+          <ul class="divide-y divide-hairline border-t border-b border-hairline text-sm">
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Transport Boxes</span>
+              <span class="text-bark tabular-nums">4–6 hrs hold with dry ice</span>
+            </li>
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Corporate / Gift MOQ</span>
+              <span class="text-bark tabular-nums">25 Sticks or 6 Matkas</span>
+            </li>
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Retail Stockist MOQ</span>
+              <span class="text-bark tabular-nums">100 Sticks or 40 Matkas / drop</span>
+            </li>
+            <li class="py-3 flex justify-between gap-4">
+              <span class="font-medium text-espresso">Dispatch Origin</span>
+              <span class="text-bark">Aai Mata Chowk Wholesale Hub</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Web3Forms + WhatsApp Inquiry Form -->
+  <section id="catering-inquiry" class="py-14 scroll-mt-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+            Direct Dispatch Desk
+          </p>
+          <h2 class="font-serif text-3xl font-semibold text-espresso">
+            Send Your Event or Wholesale Inquiry
+          </h2>
+          <p class="text-sm text-bark leading-relaxed">
+            Submit directly via our web form or click <strong>Send Inquiry via WhatsApp</strong> to open a pre-formatted message with all your event details for instant confirmation.
+          </p>
+
+          <dl class="divide-y divide-hairline border-t border-b border-hairline text-sm">
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-bark">Wholesale Hub</dt>
+              <dd class="font-semibold text-espresso text-right">{mainHub.area}</dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-bark">Phone / WhatsApp</dt>
+              <dd class="font-semibold text-espresso tabular-nums">
+                <a href={`tel:${mainHub.phone.replace(/\s+/g, '')}`} class="hover:text-terracotta">
+                  {mainHub.phone}
+                </a>
+              </dd>
+            </div>
+            <div class="py-3 flex justify-between gap-4">
+              <dt class="text-bark">Hub Hours</dt>
+              <dd class="text-espresso tabular-nums">{mainHub.hours}</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="lg:col-span-7 bg-sand border border-hairline p-6 sm:p-8">
+          <form
+            id="catering-form"
+            action="https://api.web3forms.com/submit"
+            method="POST"
+            data-wa-number={waDigits}
+            class="space-y-5"
+          >
+            <!-- Replace YOUR_WEB3FORMS_ACCESS_KEY with your live Web3Forms key before production publish -->
+            <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY" />
+            <input
+              type="hidden"
+              name="subject"
+              value="New Catering / Wholesale Inquiry — Shivraj Matka Kulfi"
+            />
+            <input type="hidden" name="from_name" value="Shivraj Matka Kulfi Website" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="inq-name" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                  Name *
+                </label>
+                <input
+                  id="inq-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="e.g., Rajesh Patel"
+                  class="w-full bg-cream border border-hairline rounded-[4px] px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta"
+                />
+              </div>
+
+              <div>
+                <label for="inq-phone" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                  Phone *
+                </label>
+                <input
+                  id="inq-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="+91 98XXX XXXXX"
+                  class="w-full bg-cream border border-hairline rounded-[4px] px-3.5 py-2.5 text-sm text-espresso tabular-nums focus:outline-none focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="inq-type" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                  Inquiry Type *
+                </label>
+                <select
+                  id="inq-type"
+                  name="inquiry_type"
+                  required
+                  class="w-full bg-cream border border-hairline rounded-[4px] px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta"
+                >
+                  <option value="Wedding">Wedding</option>
+                  <option value="Corporate Event">Corporate Event</option>
+                  <option value="Retail Wholesale">Retail Wholesale</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="inq-date" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                  Event Date *
+                </label>
+                <input
+                  id="inq-date"
+                  name="event_date"
+                  type="date"
+                  required
+                  class="w-full bg-cream border border-hairline rounded-[4px] px-3.5 py-2.5 text-sm text-espresso tabular-nums focus:outline-none focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="inq-count" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                  Guest or Box Count *
+                </label>
+                <input
+                  id="inq-count"
+                  name="guest_or_box_count"
+                  type="text"
+                  required
+                  placeholder="e.g., 350 guests or 30 boxes"
+                  class="w-full bg-cream border border-hairline rounded-[4px] px-3.5 py-2.5 text-sm text-espresso tabular-nums focus:outline-none focus:border-terracotta"
+                />
+              </div>
+
+              <div>
+                <label for="inq-venue" class="block text-xs uppercase tracking-wider font-semibold text-espresso mb-2">
+                  Venue Area *
+                </label>
+                <input
+                  id="inq-venue"
+                  name="venue_area"
+                  type="text"
+                  required
+                  placeholder="e.g., Vesu, Aai Mata Chowk, Katargam"
+                  class="w-full bg-cream border border-hairline rounded-[4px] px-3.5 py-2.5 text-sm text-espresso focus:outline-none focus:border-terracotta"
+                />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-3 border-t border-hairline">
+              <button type="submit" class="btn-primary">
+                Submit Inquiry Form
+              </button>
+              <button
+                id="whatsapp-inquiry-btn"
+                type="button"
+                class="btn-secondary bg-cream"
+              >
+                Send Inquiry via WhatsApp
+              </button>
+            </div>
+
+            <div
+              id="form-status"
+              class="hidden border border-hairline bg-cream p-4 text-sm text-espresso space-y-1"
+              aria-live="polite"
+            >
+              <p id="form-status-title" class="font-semibold text-terracotta"></p>
+              <p id="form-status-body" class="text-bark"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById('catering-form') as HTMLFormElement | null;
+    const waBtn = document.getElementById('whatsapp-inquiry-btn') as HTMLButtonElement | null;
+    const statusBox = document.getElementById('form-status');
+    const statusTitle = document.getElementById('form-status-title');
+    const statusBody = document.getElementById('form-status-body');
+
+    const readFormFields = () => {
+      if (!form) return null;
+      const data = new FormData(form);
+      return {
+        accessKey: String(data.get('access_key') || ''),
+        name: String(data.get('name') || '').trim(),
+        phone: String(data.get('phone') || '').trim(),
+        inquiryType: String(data.get('inquiry_type') || '').trim(),
+        eventDate: String(data.get('event_date') || '').trim(),
+        count: String(data.get('guest_or_box_count') || '').trim(),
+        venue: String(data.get('venue_area') || '').trim(),
+      };
+    };
+
+    const showStatus = (title: string, body: string) => {
+      if (!statusBox || !statusTitle || !statusBody) return;
+      statusTitle.textContent = title;
+      statusBody.textContent = body;
+      statusBox.classList.remove('hidden');
+    };
+
+    waBtn?.addEventListener('click', () => {
+      if (!form) return;
+      if (!form.reportValidity()) return;
+
+      const fields = readFormFields();
+      if (!fields) return;
+
+      const waNumber = form.dataset.waNumber || '919825019861';
+      const lines = [
+        'Hello Shivraj Matka Kulfi,',
+        `Inquiry Type: ${fields.inquiryType}`,
+        `Name: ${fields.name}`,
+        `Phone: ${fields.phone}`,
+        `Event Date: ${fields.eventDate}`,
+        `Guest / Box Count: ${fields.count}`,
+        `Venue Area: ${fields.venue}`,
+      ];
+      const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showStatus(
+        'WhatsApp Message Prepared',
+        'Opened WhatsApp with your formatted inquiry details.'
+      );
+    });
+
+    form?.addEventListener('submit', async (event: SubmitEvent) => {
+      event.preventDefault();
+      const fields = readFormFields();
+      if (!fields) return;
+
+      if (fields.accessKey === 'YOUR_WEB3FORMS_ACCESS_KEY') {
+        showStatus(
+          'Form Validated (Configure Web3Forms Key for Email Delivery)',
+          `Prepared ${fields.inquiryType} inquiry for ${fields.name} (${fields.count}, ${fields.venue} on ${fields.eventDate}). You can also click "Send Inquiry via WhatsApp" to send immediately.`
+        );
+        return;
+      }
+
+      try {
+        const res = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { Accept: 'application/json' },
+        });
+        if (res.ok) {
+          showStatus(
+            'Inquiry Submitted',
+            'Thank you. Our Aai Mata Chowk catering and wholesale desk will reach out shortly.'
+          );
+          form.reset();
+        } else {
+          showStatus(
+            'Submission Issue',
+            'Could not reach the form endpoint. Please use "Send Inquiry via WhatsApp" for immediate assistance.'
+          );
+        }
+      } catch {
+        showStatus(
+          'Network Error',
+          'Please click "Send Inquiry via WhatsApp" to message our Surat desk directly.'
+        );
+      }
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,281 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SchemaOrg from '../components/SchemaOrg.astro';
+import ReelFacade from '../components/ReelFacade.astro';
+import { BRAND_IMAGES, KULFI_MENU } from '../data/menu';
+import { SURAT_OUTLETS } from '../data/outlets';
+
+const signatureKulfis = KULFI_MENU.filter((item) => item.isSignature).slice(0, 4);
+
+const craftPillars = [
+  {
+    number: '01',
+    title: 'In-House Milk Farm Sourcing',
+    summary:
+      'Morning full-cream buffalo milk arrives directly from trusted South Gujarat farms—zero milk powder, zero vegetable fat, and zero synthetic thickeners.',
+  },
+  {
+    number: '02',
+    title: 'Slow Kadhai Reduction',
+    summary:
+      'Every batch simmers steadily in wide open kadhais for hours until natural milk solids thicken and lightly caramelize before saffron and nuts are folded in.',
+  },
+  {
+    number: '03',
+    title: 'Porous Terracotta Matka Setting',
+    summary:
+      'Hand-filled fired clay pots draw away excess moisture while setting slowly in ice and rock salt, giving a dense, slow-melting slice without air whipping.',
+  },
+];
+---
+
+<BaseLayout
+  title="Shivraj Matka Kulfi — Handcrafted in Surat Since 1986"
+  description="Slow-reduced farm buffalo milk set in real clay matkas since 1986. Visit our 5 Surat outlets or explore our handcrafted matka, roll-cut, stick, and sugar-free kulfi menu."
+  canonicalPath="/"
+>
+  <SchemaOrg slot="head" pageType="home" />
+  <!-- 1. Visual Hero Section -->
+  <section class="border-b border-hairline">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 lg:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-6">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold tabular-nums">
+            SURAT &bull; CRAFTED SINCE 1986
+          </p>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.08] text-espresso">
+            Slow-Reduced Farm Milk, Set in Real Clay Matkas.
+          </h1>
+
+          <p class="text-base sm:text-lg text-bark leading-relaxed max-w-xl">
+            Every batch starts with fresh buffalo milk collected daily from South Gujarat dairy farms and simmered patiently in wide kadhais until naturally dense. We steep whole Kashmiri saffron, green cardamom, and roasted nuts before setting each batch in porous terracotta matkas and tin moulds.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="/menu" class="btn-primary">
+              Explore Full Menu
+            </a>
+            <a href="/outlets" class="btn-secondary">
+              Find Nearest Outlet
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <figure class="border border-hairline bg-sand p-3">
+            <Image
+              src={BRAND_IMAGES.heroAssorted}
+              alt="Handcrafted Shivraj Matka Kulfi assortment served with saffron, pistachios, and roasted almonds"
+              width={800}
+              height={1000}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-auto aspect-[4/5] object-cover object-center block"
+              widths={[550, 900, 1200]}
+              sizes="(max-width: 1024px) 100vw, 48vw"
+            />
+            <figcaption class="pt-3 mt-3 border-t border-hairline flex items-center justify-between gap-4 text-xs text-bark">
+              <span>Daily Small-Batch Matka &amp; Stick Assortment</span>
+              <span class="tabular-nums text-terracotta font-semibold">100% Pure Buffalo Milk</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Signature Flavors Visual Grid (4 Items) -->
+  <section class="border-b border-hairline py-14 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="pb-6 border-b border-hairline mb-0">
+        <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+          House Classics
+        </p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1.5">
+          Four Signature Flavors
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-l border-hairline">
+        {signatureKulfis.map((item) => (
+          <article class="border-r border-b border-hairline bg-cream p-5 flex flex-col justify-between">
+            <div>
+              <a href={`/menu/${item.slug}`} class="block border border-hairline bg-sand mb-4 overflow-hidden">
+                <Image
+                  src={item.image}
+                  alt={item.imageAlt}
+                  width={480}
+                  height={600}
+                  loading="lazy"
+                  class="w-full aspect-[4/5] object-cover block"
+                  widths={[360, 600]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                />
+              </a>
+              <p class="text-[11px] uppercase tracking-[0.14em] text-saffron-text font-semibold">
+                {item.category}
+              </p>
+              <h3 class="font-serif text-xl font-semibold text-espresso mt-1">
+                <a href={`/menu/${item.slug}`} class="hover:text-terracotta transition-colors">
+                  {item.name}
+                </a>
+              </h3>
+              <p class="text-xs text-bark leading-relaxed mt-2">
+                {item.ingredients.slice(0, 4).join(' · ')}
+              </p>
+            </div>
+
+            <div class="pt-4 mt-4 border-t border-hairline">
+              <a
+                href={`/menu/${item.slug}`}
+                class="text-xs font-semibold text-terracotta hover:underline inline-flex items-center min-h-[44px] gap-1"
+              >
+                <span>View Flavor &amp; Pack Sizes</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <!-- Full-Width Hairline Link Bar -->
+      <a
+        href="/menu"
+        class="mt-6 flex items-center justify-between gap-4 border border-hairline bg-sand hover:bg-cream px-5 py-4 rounded-[4px] transition-colors group"
+      >
+        <span class="font-serif text-lg sm:text-xl font-semibold text-espresso group-hover:text-terracotta transition-colors">
+          View All Flavors &amp; Pack Sizes &rarr;
+        </span>
+        <span class="text-xs uppercase tracking-wider text-bark tabular-nums shrink-0">
+          {KULFI_MENU.length} Varieties
+        </span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 3. Three-Pillar Craft Strip -->
+  <section class="bg-sand border-b border-hairline py-14">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+            How It Is Made
+          </p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
+            Three Pillars of Our 1986 Process
+          </h2>
+        </div>
+        <a href="/about" class="text-sm font-semibold text-terracotta hover:underline">
+          Read Our Story &rarr;
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-hairline border-b border-hairline">
+        {craftPillars.map((pillar) => (
+          <div class="py-6 md:py-8 md:px-6 first:md:pl-0 last:md:pr-0 space-y-2.5">
+            <span class="font-serif text-2xl font-semibold text-saffron-text tabular-nums block">
+              {pillar.number}
+            </span>
+            <h3 class="font-serif text-xl font-semibold text-espresso">
+              {pillar.title}
+            </h3>
+            <p class="text-sm text-bark leading-relaxed">
+              {pillar.summary}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Instagram Reels Facade (@ShivrajMatkaKulfii) -->
+  <section class="border-b border-hairline py-14 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline mb-8">
+        <div>
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+            From Our Surat Kitchen
+          </p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
+            Daily Batches on @ShivrajMatkaKulfii
+          </h2>
+        </div>
+        <a
+          href="https://www.instagram.com/ShivrajMatkaKulfii/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary self-start sm:self-auto"
+        >
+          Follow @ShivrajMatkaKulfii
+        </a>
+      </div>
+
+      <ReelFacade />
+    </div>
+  </section>
+
+  <!-- 5. Compact Outlet Preview & Catering Banner -->
+  <section class="py-14 lg:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+      <!-- Compact 5-Location Summary Row -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-hairline">
+          <div>
+            <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+              Five Counters Across Surat
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
+              Find Your Nearest Counter
+            </h2>
+          </div>
+          <a href="/outlets" class="text-sm font-semibold text-terracotta hover:underline">
+            Directions &amp; Contact &rarr;
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-l border-hairline">
+          {SURAT_OUTLETS.map((outlet) => (
+            <a
+              href="/outlets"
+              class="border-r border-b border-hairline bg-cream hover:bg-sand p-4 transition-colors flex flex-col justify-between gap-3 group"
+            >
+              <div>
+                <p class="font-serif text-base font-semibold text-espresso group-hover:text-terracotta">
+                  {outlet.area}
+                </p>
+                {outlet.isWholesaleHub && (
+                  <span class="inline-block mt-1 text-[10px] uppercase tracking-wider font-semibold text-saffron-text">
+                    Main Retail &amp; Wholesale Hub
+                  </span>
+                )}
+              </div>
+              <p class="text-xs text-bark tabular-nums">
+                Open till {outlet.closingTime}
+              </p>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Hairline-Bordered B2B Catering Callout Strip -->
+      <div class="border border-hairline bg-sand p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div class="space-y-2 max-w-2xl">
+          <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+            Weddings, Functions &amp; Trade Supply
+          </p>
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
+            Planning a Wedding or Event in Surat?
+          </h2>
+          <p class="text-sm text-bark leading-relaxed">
+            Book a live matka and roll-cut counter for receptions, order dry-ice celebration boxes, or arrange wholesale crate dispatches directly from our Aai Mata Chowk hub.
+          </p>
+        </div>
+        <a href="/catering-wholesale" class="btn-primary shrink-0">
+          Explore Catering &amp; Wholesale
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
