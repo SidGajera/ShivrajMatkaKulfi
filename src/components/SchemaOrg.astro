@@ -56,11 +56,11 @@ const buildOutletEntity = (outlet: OutletLocation) => ({
   url: `${siteBase}/outlets`,
   telephone: outlet.phone,
   priceRange: '₹',
-  servesCuisine: 'Indian Artisanal Kulfi & Dairy Desserts',
+  servesCuisine: 'Indian Handcrafted Kulfi & Dairy Desserts',
   address: {
     '@type': 'PostalAddress',
     streetAddress: outlet.landmarkAddress,
-    addressLocality: 'Surat',
+    addressLocality: outlet.city,
     addressRegion: 'GJ',
     addressCountry: 'IN',
   },

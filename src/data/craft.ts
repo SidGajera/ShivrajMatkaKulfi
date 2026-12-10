@@ -8,28 +8,28 @@ export interface CateringPackage {
 
 export const CATERING_PACKAGES: CateringPackage[] = [
   {
-    name: 'Live Matka & Roll-Cut Counter',
-    idealFor: 'Weddings, Sangeet & Engagement Receptions (150–1,000+ Guests)',
+    name: 'Live Matka & Roll-Cut Stall',
+    idealFor: 'Weddings, Sangeet & Receptions (150 to 1,000+ Guests)',
     minimumOrder: '150 Servings',
     servingDetail:
-      'Dedicated uniformed counter staff, fired clay kulhads, ice-salt brass barrel, and 4 signature flavors sliced live.',
-    rateNote: 'Custom Event Quote',
+      'Includes our trained server, fired clay matkas, traditional ice-salt barrel, and 4 signature flavors sliced live for guests.',
+    rateNote: 'Custom Event Rate',
   },
   {
-    name: 'Dry-Ice Celebration Boxes',
-    idealFor: 'Family Gatherings, Corporate Milestones & Festive Gifting',
+    name: 'Travel & Gift Boxes',
+    idealFor: 'Family Parties, Office Events & Diwali Gifting',
     minimumOrder: '25 Sticks / 6 Matkas',
     servingDetail:
-      'Insulated thermocol dispatch packed with food-grade dry ice that holds frozen texture for 4–6 hours without refrigeration.',
-    rateNote: 'Assorted Packs',
+      'Packed in insulated boxes with food-grade dry ice so the kulfi stays frozen solid for 4 to 6 hours without a freezer.',
+    rateNote: 'Mixed Flavors',
   },
   {
-    name: 'Wholesale & Trade Supply',
-    idealFor: 'Caterers, Sweet Marts & Restaurants Across South Gujarat',
+    name: 'Bulk Orders for Shops & Caterers',
+    idealFor: 'Caterers, Sweet Marts & Restaurants in Surat & Vadodara',
     minimumOrder: '100 Sticks / 40 Matkas',
     servingDetail:
-      'Direct dispatch from our Aai Mata Chowk wholesale hub with standardized batch packing and scheduled cold transport.',
-    rateNote: 'Wholesale Rates',
+      'Direct delivery from our Aai Mata Chowk kitchen hub with clean batch packing and scheduled cold transport.',
+    rateNote: 'Bulk Pricing',
   },
 ];
 
@@ -42,26 +42,26 @@ export interface CraftMilestone {
 export const CRAFT_MILESTONES: CraftMilestone[] = [
   {
     year: '1986',
-    title: 'First Copper-Bottom Kadhai in Surat',
+    title: 'Started in Surat with Slow-Cooked Kulfi',
     detail:
-      'Founded in Surat in 1986, serving slow-simmered mava malai and kesar pista kulfi chilled inside earthen clay matkas packed with crushed ice and rock salt.',
+      'Started in Surat in 1986, making thick mava malai and kesar pista kulfi set in real clay matkas packed with ice and rock salt.',
   },
   {
     year: '1998',
-    title: 'Direct South Gujarat Buffalo Dairy Sourcing',
+    title: 'Milk Straight from Our Own Dairy Farm',
     detail:
-      'Established morning whole-milk collection from trusted regional dairy farmers—keeping batches free of milk powder, vegetable fat, or artificial thickeners.',
+      'Set up daily morning milk supply straight from our own South Gujarat dairy farm, keeping every batch free from milk powder, vegetable oil, or thickeners.',
   },
   {
     year: '2012',
-    title: 'Roll-Cut Moulds & Sugar-Free Dairy Range',
+    title: 'Roll-Cut Slices & Sugar-Free Kulfi',
     detail:
-      'Added counter-sliced roll-cut medallions and a dedicated no-added-sugar dryfruit kulfi line crafted with the same slow-reduced buffalo milk base.',
+      'Added fresh counter-cut roll slices and a sugar-free dryfruit range made with the same pure buffalo milk base.',
   },
   {
     year: 'Today',
-    title: 'Five Surat Counters & Aai Mata Chowk Wholesale Hub',
+    title: '6 Shops Across Surat & Vadodara',
     detail:
-      'Serving late-night families across Aai Mata Chowk, Narayan Nagar, Katargam, Yogi Chowk, and Kadodara alongside event catering across South Gujarat.',
+      'Serving families late into the night across Aai Mata Chowk, Narayan Nagar, Katargam, Yogi Chowk, Kadodara in Surat, and Diwalipura in Vadodara.',
   },
 ];

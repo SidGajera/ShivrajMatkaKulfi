@@ -8,13 +8,13 @@ import { SURAT_OUTLETS } from '../../data/outlets';
 const mainHub = SURAT_OUTLETS.find((o) => o.isWholesaleHub) ?? SURAT_OUTLETS[0];
 const waNumber = mainHub.whatsapp.replace(/[^0-9]/g, '');
 const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
-  'Hello Shivraj Matka Kulfi, I would like to inquire about a Family Pack or Store Pickup order.'
+  'Hello Shivraj Matka Kulfi, I would like to ask about a Family Pack or Shop Pickup order.'
 )}`;
 ---
 
 <BaseLayout
-  title="Menu — Shivraj Matka Kulfi | Surat Since 1986"
-  description="Explore Shivraj Matka Kulfi's Surat menu: Matka Kulfi, Roll Cut & Slices, Punjabi Stick Kulfi, and Sugar-Free Range made from slow-reduced buffalo milk."
+  title="Menu | Shivraj Matka Kulfi (Surat & Vadodara)"
+  description="See every flavor of Shivraj Matka Kulfi: Matka Kulfi, Roll Cut & Slices, Punjabi Stick Kulfi, and Sugar-Free Range made from fresh farm buffalo milk."
   canonicalPath="/menu"
 >
   <SchemaOrg
@@ -31,13 +31,13 @@ const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
         <div class="max-w-2xl space-y-4">
           <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold tabular-nums">
-            Daily Counter Menu &middot; {KULFI_MENU.length} Varieties
+            Fresh Daily Menu &middot; {KULFI_MENU.length} Flavors
           </p>
           <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso">
-            Handcrafted Kulfi Menu
+            Our Kulfi Menu
           </h1>
           <p class="text-base text-bark leading-relaxed">
-            Every batch is simmered from whole South Gujarat buffalo milk without starch, milk powder, or synthetic thickeners. Filter by serving style below or open any flavor for full ingredients and pack sizes.
+            Every flavor is cooked from pure farm buffalo milk with zero milk powder or artificial thickeners. Pick a category below or tap any flavor to see ingredients and pack sizes.
           </p>
         </div>
 
@@ -111,7 +111,7 @@ const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
               ) : (
                 item.isSignature && (
                   <span class="text-saffron-text font-semibold uppercase tracking-wider">
-                    Signature
+                    Favorite
                   </span>
                 )
               )}
@@ -131,7 +131,7 @@ const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
             </p>
 
             <p class="text-xs text-bark mt-3 pt-3 border-t border-hairline">
-              <span class="font-semibold text-espresso">Ingredients:</span>{' '}
+              <span class="font-semibold text-espresso">Made With:</span>{' '}
               {item.ingredients.join(' · ')}
             </p>
           </div>
@@ -155,11 +155,11 @@ const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
                 href={`/menu/${item.slug}`}
                 class="text-xs font-semibold text-terracotta hover:underline inline-flex items-center min-h-[44px] gap-1"
               >
-                <span>View Flavor Details</span>
+                <span>See Details</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
               <span class="text-[11px] text-bark">
-                {item.isSugarFree ? 'Zero Added Sugar' : 'Fresh Batch'}
+                {item.isSugarFree ? 'No Added Sugar' : 'Fresh Daily Batch'}
               </span>
             </div>
           </div>
@@ -171,13 +171,13 @@ const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
     <div class="mt-12 border border-hairline bg-sand p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="space-y-1.5 max-w-2xl">
         <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-          Store Pickup &amp; Family Packs
+          Shop Pickup &amp; Family Boxes
         </p>
         <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
-          Pre-pack a Dry-Ice Family Box for Pickup
+          Want a Family Box Packed with Ice?
         </h2>
         <p class="text-sm text-bark leading-relaxed">
-          Message our {mainHub.area} counter to reserve clay matkas, sliced roll-cut plates, or insulated dry-ice family packs ready when you arrive.
+          Message us on WhatsApp to keep clay matkas, roll-cut slices, or ice-packed travel boxes ready before you visit our Surat or Vadodara shops.
         </p>
       </div>
 
@@ -191,7 +191,7 @@ const waOrderHref = `https://wa.me/${waNumber}?text=${encodeURIComponent(
           Order Family Pack on WhatsApp
         </a>
         <a href="/outlets" class="btn-secondary bg-cream">
-          All 5 Surat Outlets
+          See All 6 Shops
         </a>
       </div>
     </div>

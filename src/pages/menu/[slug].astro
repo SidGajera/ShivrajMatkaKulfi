@@ -28,7 +28,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
 ---
 
 <BaseLayout
-  title={`${item.name} — Shivraj Matka Kulfi | Surat`}
+  title={`${item.name} | Shivraj Matka Kulfi`}
   description={`${item.name}: ${item.tagline} ${item.description}`}
   canonicalPath={`/menu/${item.slug}`}
 >
@@ -72,7 +72,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
             />
             <figcaption class="pt-3 mt-3 border-t border-hairline flex items-center justify-between text-xs text-bark">
               <span>{item.category}</span>
-              <span>{item.isSugarFree ? 'Zero Added Sugar' : 'Slow-Reduced Whole Milk'}</span>
+              <span>{item.isSugarFree ? 'No Added Sugar' : '100% Pure Buffalo Milk'}</span>
             </figcaption>
           </figure>
         </div>
@@ -84,7 +84,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
             </span>
             {item.isSignature && (
               <span class="text-[11px] uppercase tracking-wider font-semibold text-saffron-text border border-hairline px-2 py-0.5 rounded-[4px] bg-sand">
-                Signature
+                Favorite
               </span>
             )}
             {item.isSugarFree && (
@@ -108,7 +108,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
 
           <dl class="divide-y divide-hairline border-t border-b border-hairline text-sm">
             <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <dt class="text-bark font-semibold">Full Ingredients</dt>
+              <dt class="text-bark font-semibold">Made With</dt>
               <dd class="sm:col-span-2 text-espresso">
                 <ul class="flex flex-wrap gap-1.5">
                   {item.ingredients.map((ing) => (
@@ -120,7 +120,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
               </dd>
             </div>
             <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <dt class="text-bark font-semibold">Pack Options</dt>
+              <dt class="text-bark font-semibold">Pack Sizes</dt>
               <dd class="sm:col-span-2 flex flex-wrap gap-2">
                 {item.packSizes.map((size) => (
                   <span class="text-xs bg-sand border border-hairline px-2.5 py-1 rounded-[4px] text-espresso tabular-nums">
@@ -130,15 +130,15 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
               </dd>
             </div>
             <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <dt class="text-bark font-semibold">Matka &amp; Serving Note</dt>
+              <dt class="text-bark font-semibold">How to Enjoy</dt>
               <dd class="sm:col-span-2 text-bark leading-relaxed">
                 {item.servingNote}
               </dd>
             </div>
             <div class="py-4 grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <dt class="text-bark font-semibold">Surat Counters</dt>
+              <dt class="text-bark font-semibold">Where to Buy</dt>
               <dd class="sm:col-span-2 text-espresso">
-                Available daily across all {SURAT_OUTLETS.length} Surat outlets
+                Available daily at all {SURAT_OUTLETS.length} shops in Surat &amp; Vadodara
               </dd>
             </div>
           </dl>
@@ -153,7 +153,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
               Ask About This Flavor on WhatsApp
             </a>
             <a href="/outlets" class="btn-secondary">
-              Find Nearest Outlet
+              Find Nearest Shop
             </a>
           </div>
         </div>
@@ -161,12 +161,12 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
     </div>
   </section>
 
-  <!-- More Varieties -->
+  <!-- More Flavors -->
   <section class="py-12">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-end justify-between gap-4 pb-4 border-b border-hairline mb-6">
         <h2 class="font-serif text-2xl font-semibold text-espresso">
-          More Counter Varieties
+          More Flavors to Try
         </h2>
         <a href="/menu" class="text-sm font-semibold text-terracotta hover:underline">
           Back to Full Menu &rarr;
@@ -201,7 +201,7 @@ const relatedItems = KULFI_MENU.filter((other) => other.slug !== item.slug).slic
               </p>
             </div>
             <span class="text-xs font-semibold text-terracotta mt-4 pt-3 border-t border-hairline block">
-              View Flavor &rarr;
+              See Flavor &rarr;
             </span>
           </a>
         ))}

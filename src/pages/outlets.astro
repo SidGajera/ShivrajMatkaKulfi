@@ -4,12 +4,15 @@ import SchemaOrg from '../components/SchemaOrg.astro';
 import { SURAT_OUTLETS } from '../data/outlets';
 
 const mainHub = SURAT_OUTLETS.find((o) => o.isWholesaleHub) ?? SURAT_OUTLETS[0];
-const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
+const suratBranches = SURAT_OUTLETS.filter(
+  (o) => o.city === 'Surat' && o.id !== mainHub.id
+);
+const vadodaraBranches = SURAT_OUTLETS.filter((o) => o.city === 'Vadodara');
 ---
 
 <BaseLayout
-  title="Outlets in Surat — Shivraj Matka Kulfi"
-  description="Find Shivraj Matka Kulfi across Surat, Gujarat: Aai Mata Chowk (Main Wholesale & Late-Night Hub till 1:00 AM), Narayan Nagar (Singanpor Road), Katargam, Yogi Chowk, and Kadodara."
+  title="Our Shops in Surat & Vadodara | Shivraj Matka Kulfi"
+  description="Find Shivraj Matka Kulfi shops in Surat (Aai Mata Chowk open till 1:00 AM, Narayan Nagar, Katargam, Yogi Chowk, Kadodara) and Vadodara (Diwalipura, near ISCON Circle)."
   canonicalPath="/outlets"
 >
   <SchemaOrg
@@ -17,7 +20,7 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
     pageType="outlets"
     breadcrumbs={[
       { name: 'Home', path: '/' },
-      { name: 'Outlets', path: '/outlets' },
+      { name: 'Our Shops', path: '/outlets' },
     ]}
   />
   <!-- Header -->
@@ -25,13 +28,13 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="max-w-3xl space-y-4">
         <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-          Surat Store Locator &middot; 5 Locations
+          Surat &amp; Vadodara &middot; {SURAT_OUTLETS.length} Shops
         </p>
         <h1 class="font-serif text-4xl sm:text-5xl font-semibold text-espresso">
-          Visit Our Surat Outlets
+          Visit Our Shops
         </h1>
         <p class="text-base text-bark leading-relaxed">
-          Fresh daily matka, roll-cut, and stick batches are dispatched from our Aai Mata Chowk kitchen to five neighborhood counters across Surat. Walk in late at night or call ahead for dry-ice family pack pickup.
+          Fresh matka kulfi, roll-cut slices, and stick kulfis are delivered daily from our Aai Mata Chowk kitchen to 5 shops across Surat and our shop in Diwalipura, Vadodara. Walk in late at night or call ahead for ice-packed travel boxes.
         </p>
       </div>
     </div>
@@ -44,7 +47,7 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
         <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-hairline">
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
-              Main Wholesale &amp; Late-Night Hub
+              Surat Main Shop &amp; Bulk Order Hub
             </span>
             <span class="text-hairline">&middot;</span>
             <span class="text-xs uppercase tracking-wider font-semibold text-saffron-text tabular-nums">
@@ -52,7 +55,7 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
             </span>
           </div>
           <span class="text-xs uppercase tracking-wider text-espresso font-semibold border border-hairline bg-cream px-2.5 py-1 rounded-[4px]">
-            Retail + Wholesale Dispatch
+            Retail + Bulk Orders
           </span>
         </div>
 
@@ -62,7 +65,7 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
               {mainHub.name}
             </h2>
             <p class="text-sm sm:text-base text-bark leading-relaxed">
-              Our central Surat retail flagship and wholesale dispatch hub on Aai Mata Road. Handles late-night family walk-ins until 1:00 AM, bulk wedding crate pick-ups, and thermocol dry-ice travel packing.
+              Our main Surat shop and bulk kitchen on Aai Mata Road. Open late till 1:00 AM for families, wedding box pickups, and ice-packed travel boxes.
             </p>
             <div class="flex flex-wrap gap-3 pt-2">
               <a
@@ -85,21 +88,21 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
           <div class="lg:col-span-6">
             <dl class="divide-y divide-hairline border-t border-b border-hairline bg-cream px-5 text-sm">
               <div class="py-3.5 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-semibold">Landmark</dt>
+                <dt class="text-bark font-semibold">Address</dt>
                 <dd class="col-span-2 text-espresso leading-relaxed">
                   {mainHub.landmarkAddress}
                 </dd>
               </div>
               <div class="py-3.5 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-semibold">Daily Hours</dt>
+                <dt class="text-bark font-semibold">Timings</dt>
                 <dd class="col-span-2 text-espresso font-semibold tabular-nums">
                   {mainHub.hours}
                 </dd>
               </div>
               <div class="py-3.5 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-semibold">Closing Time</dt>
+                <dt class="text-bark font-semibold">Closes At</dt>
                 <dd class="col-span-2 text-terracotta font-semibold tabular-nums">
-                  {mainHub.closingTime} (Late-Night Counter)
+                  {mainHub.closingTime} (Late Night Open)
                 </dd>
               </div>
               <div class="py-3.5 grid grid-cols-3 gap-3">
@@ -120,11 +123,97 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
     </div>
   </section>
 
-  <!-- Remaining 4 Neighborhood Outlets -->
+  <!-- Vadodara Branch -->
+  <section class="border-b border-hairline py-12 bg-sand/40">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="pb-6 border-b border-hairline mb-8">
+        <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
+          Vadodara Shop
+        </p>
+        <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
+          Diwalipura, Near ISCON Circle (Vadodara)
+        </h2>
+      </div>
+
+      {vadodaraBranches.map((outlet) => (
+        <article class="border border-hairline bg-cream p-6 sm:p-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-6 space-y-4">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
+                  {outlet.city}
+                </span>
+                <span class="text-[11px] uppercase tracking-wider font-semibold border border-hairline px-2 py-0.5 rounded-[4px] tabular-nums text-saffron-text bg-sand">
+                  Open till {outlet.closingTime}
+                </span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
+                {outlet.name}
+              </h3>
+              {outlet.localAddressNote && (
+                <p class="text-base font-medium text-espresso">
+                  {outlet.localAddressNote}
+                </p>
+              )}
+              <p class="text-sm text-bark leading-relaxed">
+                Visit our Vadodara shop near ISCON Circle in Diwalipura for fresh clay matka kulfi, roll-cut plates, Punjabi sticks, and family boxes.
+              </p>
+              <div class="flex flex-wrap gap-3 pt-2">
+                <a
+                  href={outlet.googleMapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn-primary"
+                >
+                  Open in Google Maps
+                </a>
+                <a
+                  href={`tel:${outlet.phone.replace(/\s+/g, '')}`}
+                  class="btn-secondary tabular-nums"
+                >
+                  Call {outlet.phone}
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <dl class="divide-y divide-hairline border-t border-b border-hairline text-sm">
+                <div class="py-3.5 grid grid-cols-3 gap-3">
+                  <dt class="text-bark font-medium">Address</dt>
+                  <dd class="col-span-2 text-espresso leading-relaxed">
+                    {outlet.landmarkAddress}
+                  </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-3 gap-3">
+                  <dt class="text-bark font-medium">Timings</dt>
+                  <dd class="col-span-2 text-espresso font-semibold tabular-nums">
+                    {outlet.hours}
+                  </dd>
+                </div>
+                <div class="py-3.5 grid grid-cols-3 gap-3">
+                  <dt class="text-bark font-medium">Phone</dt>
+                  <dd class="col-span-2 text-espresso tabular-nums">
+                    <a
+                      href={`tel:${outlet.phone.replace(/\s+/g, '')}`}
+                      class="font-semibold text-terracotta hover:underline"
+                    >
+                      {outlet.phone}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- Other 4 Surat Shops -->
   <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
     <div class="pb-6 border-b border-hairline mb-8">
       <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-        Neighborhood Counters
+        More Surat Shops
       </p>
       <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
         Narayan Nagar, Katargam, Yogi Chowk &amp; Kadodara
@@ -132,7 +221,7 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 border-t border-l border-hairline">
-      {neighborhoodOutlets.map((outlet) => (
+      {suratBranches.map((outlet) => (
         <article class="border-r border-b border-hairline bg-cream p-6 sm:p-8 flex flex-col justify-between">
           <div>
             <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-hairline">
@@ -155,19 +244,19 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
 
             <dl class="mt-5 divide-y divide-hairline border-t border-b border-hairline text-sm">
               <div class="py-3 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-medium">Landmark</dt>
+                <dt class="text-bark font-medium">Address</dt>
                 <dd class="col-span-2 text-espresso leading-relaxed">
                   {outlet.landmarkAddress}
                 </dd>
               </div>
               <div class="py-3 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-medium">Hours</dt>
+                <dt class="text-bark font-medium">Timings</dt>
                 <dd class="col-span-2 text-espresso font-semibold tabular-nums">
                   {outlet.hours}
                 </dd>
               </div>
               <div class="py-3 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-medium">Call Counter</dt>
+                <dt class="text-bark font-medium">Call Shop</dt>
                 <dd class="col-span-2 text-espresso tabular-nums">
                   <a
                     href={`tel:${outlet.phone.replace(/\s+/g, '')}`}
@@ -175,12 +264,6 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
                   >
                     {outlet.phone}
                   </a>
-                </dd>
-              </div>
-              <div class="py-3 grid grid-cols-3 gap-3">
-                <dt class="text-bark font-medium">Coordinates</dt>
-                <dd class="col-span-2 text-bark text-xs tabular-nums">
-                  {outlet.lat.toFixed(4)}&deg; N, {outlet.lng.toFixed(4)}&deg; E
                 </dd>
               </div>
             </dl>
@@ -199,28 +282,28 @@ const neighborhoodOutlets = SURAT_OUTLETS.filter((o) => o.id !== mainHub.id);
               href={`tel:${outlet.phone.replace(/\s+/g, '')}`}
               class="btn-secondary tabular-nums"
             >
-              Call Branch
+              Call Shop
             </a>
           </div>
         </article>
       ))}
     </div>
 
-    <!-- Dry-Ice Packing Notice -->
+    <!-- Travel Ice Packing Notice -->
     <div class="mt-12 bg-sand border border-hairline p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
       <div class="space-y-2 max-w-2xl">
         <p class="text-xs uppercase tracking-[0.16em] text-terracotta font-semibold">
-          Outstation &amp; Travel Carry
+          Outstation &amp; Travel Packing
         </p>
         <h2 class="font-serif text-2xl font-semibold text-espresso">
-          Packing kulfi for travel outside Surat?
+          Taking kulfi on a trip outside the city?
         </h2>
         <p class="text-sm text-bark leading-relaxed">
-          All five branches pack thermocol travel boxes with food-grade dry ice to hold earthen matkas and stick kulfis frozen solid for 4 to 6 hours without a freezer.
+          All 6 shops pack travel boxes with food-grade dry ice so clay matkas and stick kulfis stay frozen firm for 4 to 6 hours without a fridge.
         </p>
       </div>
       <a href="/menu" class="btn-secondary bg-cream shrink-0">
-        Explore Menu &amp; Pack Sizes
+        See Menu &amp; Pack Sizes
       </a>
     </div>
   </section>

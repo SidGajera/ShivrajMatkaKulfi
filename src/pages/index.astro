@@ -11,28 +11,28 @@ const signatureKulfis = KULFI_MENU.filter((item) => item.isSignature).slice(0, 4
 const craftPillars = [
   {
     number: '01',
-    title: 'In-House Milk Farm Sourcing',
+    title: 'Milk From Our Own Farm',
     summary:
-      'Morning full-cream buffalo milk arrives directly from trusted South Gujarat farms—zero milk powder, zero vegetable fat, and zero synthetic thickeners.',
+      'Every morning, fresh buffalo milk comes straight from our own dairy farm. No milk powder, no vegetable oil, and no chemical thickeners.',
   },
   {
     number: '02',
-    title: 'Slow Kadhai Reduction',
+    title: 'Slow-Cooked in Big Kadhais',
     summary:
-      'Every batch simmers steadily in wide open kadhais for hours until natural milk solids thicken and lightly caramelize before saffron and nuts are folded in.',
+      'We boil the milk slowly for over 4 hours until it turns thick and creamy on its own, then add real saffron, cardamom, and roasted nuts.',
   },
   {
     number: '03',
-    title: 'Porous Terracotta Matka Setting',
+    title: 'Set in Real Clay Matkas',
     summary:
-      'Hand-filled fired clay pots draw away excess moisture while setting slowly in ice and rock salt, giving a dense, slow-melting slice without air whipping.',
+      'The thick milk is poured into fired clay matkas and frozen slowly with ice and salt, so every spoon stays dense and melts slowly.',
   },
 ];
 ---
 
 <BaseLayout
-  title="Shivraj Matka Kulfi — Handcrafted in Surat Since 1986"
-  description="Slow-reduced farm buffalo milk set in real clay matkas since 1986. Visit our 5 Surat outlets or explore our handcrafted matka, roll-cut, stick, and sugar-free kulfi menu."
+  title="Shivraj Matka Kulfi | Pure Milk Kulfi in Surat & Vadodara Since 1986"
+  description="Fresh farm buffalo milk slow-cooked and set in real clay matkas since 1986. Visit our 6 shops across Surat and Vadodara or see our matka, roll-cut, stick, and sugar-free kulfis."
   canonicalPath="/"
 >
   <SchemaOrg slot="head" pageType="home" />
@@ -42,23 +42,23 @@ const craftPillars = [
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6 space-y-6">
           <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold tabular-nums">
-            SURAT &bull; CRAFTED SINCE 1986
+            SURAT &amp; VADODARA &bull; SINCE 1986
           </p>
 
           <h1 class="font-serif text-4xl sm:text-5xl lg:text-[3.35rem] font-semibold leading-[1.08] text-espresso">
-            Slow-Reduced Farm Milk, Set in Real Clay Matkas.
+            Fresh Farm Milk, Slow-Cooked &amp; Set in Clay Matkas.
           </h1>
 
           <p class="text-base sm:text-lg text-bark leading-relaxed max-w-xl">
-            Every batch starts with fresh buffalo milk collected daily from South Gujarat dairy farms and simmered patiently in wide kadhais until naturally dense. We steep whole Kashmiri saffron, green cardamom, and roasted nuts before setting each batch in porous terracotta matkas and tin moulds.
+            Every batch starts with fresh morning buffalo milk from our own farm, cooked slowly in wide kadhais until naturally thick and creamy. We mix in real Kashmiri saffron, cardamom, and roasted nuts, then freeze it in real clay matkas and kulfi moulds.
           </p>
 
           <div class="flex flex-wrap items-center gap-3 pt-1">
             <a href="/menu" class="btn-primary">
-              Explore Full Menu
+              See Full Menu
             </a>
             <a href="/outlets" class="btn-secondary">
-              Find Nearest Outlet
+              Find Nearest Shop
             </a>
           </div>
         </div>
@@ -67,7 +67,7 @@ const craftPillars = [
           <figure class="border border-hairline bg-sand p-3">
             <Image
               src={BRAND_IMAGES.heroAssorted}
-              alt="Handcrafted Shivraj Matka Kulfi assortment served with saffron, pistachios, and roasted almonds"
+              alt="Plate of handmade Shivraj Matka Kulfi flavors with saffron, pistachios, and roasted almonds"
               width={800}
               height={1000}
               loading="eager"
@@ -77,7 +77,7 @@ const craftPillars = [
               sizes="(max-width: 1024px) 100vw, 48vw"
             />
             <figcaption class="pt-3 mt-3 border-t border-hairline flex items-center justify-between gap-4 text-xs text-bark">
-              <span>Daily Small-Batch Matka &amp; Stick Assortment</span>
+              <span>Fresh Daily Matka &amp; Stick Flavors</span>
               <span class="tabular-nums text-terracotta font-semibold">100% Pure Buffalo Milk</span>
             </figcaption>
           </figure>
@@ -91,10 +91,10 @@ const craftPillars = [
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="pb-6 border-b border-hairline mb-0">
         <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-          House Classics
+          Customer Favorites
         </p>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-espresso mt-1.5">
-          Four Signature Flavors
+          Four Most-Loved Flavors
         </h2>
       </div>
 
@@ -132,7 +132,7 @@ const craftPillars = [
                 href={`/menu/${item.slug}`}
                 class="text-xs font-semibold text-terracotta hover:underline inline-flex items-center min-h-[44px] gap-1"
               >
-                <span>View Flavor &amp; Pack Sizes</span>
+                <span>See Details &amp; Pack Sizes</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
@@ -146,10 +146,10 @@ const craftPillars = [
         class="mt-6 flex items-center justify-between gap-4 border border-hairline bg-sand hover:bg-cream px-5 py-4 rounded-[4px] transition-colors group"
       >
         <span class="font-serif text-lg sm:text-xl font-semibold text-espresso group-hover:text-terracotta transition-colors">
-          View All Flavors &amp; Pack Sizes &rarr;
+          See All Flavors &amp; Pack Sizes &rarr;
         </span>
         <span class="text-xs uppercase tracking-wider text-bark tabular-nums shrink-0">
-          {KULFI_MENU.length} Varieties
+          {KULFI_MENU.length} Flavors
         </span>
       </a>
     </div>
@@ -161,10 +161,10 @@ const craftPillars = [
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline">
         <div>
           <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-            How It Is Made
+            How We Make It
           </p>
           <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
-            Three Pillars of Our 1986 Process
+            How Every Batch Is Made Since 1986
           </h2>
         </div>
         <a href="/about" class="text-sm font-semibold text-terracotta hover:underline">
@@ -190,16 +190,16 @@ const craftPillars = [
     </div>
   </section>
 
-  <!-- 4. Instagram Reels Facade (@ShivrajMatkaKulfii) -->
+  <!-- 4. Instagram Reels (@ShivrajMatkaKulfii) -->
   <section class="border-b border-hairline py-14 lg:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-6 border-b border-hairline mb-8">
         <div>
           <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-            From Our Surat Kitchen
+            Inside Our Kitchen
           </p>
           <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
-            Daily Batches on @ShivrajMatkaKulfii
+            Watch Daily Clips on @ShivrajMatkaKulfii
           </h2>
         </div>
         <a
@@ -219,37 +219,42 @@ const craftPillars = [
   <!-- 5. Compact Outlet Preview & Catering Banner -->
   <section class="py-14 lg:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-      <!-- Compact 5-Location Summary Row -->
+      <!-- 6-Location Summary Grid (Surat & Vadodara) -->
       <div>
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 border-b border-hairline">
           <div>
             <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-              Five Counters Across Surat
+              {SURAT_OUTLETS.length} Shops in Surat &amp; Vadodara
             </p>
             <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso mt-1">
-              Find Your Nearest Counter
+              Visit Our Nearest Shop
             </h2>
           </div>
           <a href="/outlets" class="text-sm font-semibold text-terracotta hover:underline">
-            Directions &amp; Contact &rarr;
+            Addresses, Phone &amp; Maps &rarr;
           </a>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border-l border-hairline">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-l border-hairline">
           {SURAT_OUTLETS.map((outlet) => (
             <a
               href="/outlets"
-              class="border-r border-b border-hairline bg-cream hover:bg-sand p-4 transition-colors flex flex-col justify-between gap-3 group"
+              class="border-r border-b border-hairline bg-cream hover:bg-sand p-4 transition-colors flex flex-col justify-between gap-2 group"
             >
               <div>
-                <p class="font-serif text-base font-semibold text-espresso group-hover:text-terracotta">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] uppercase tracking-wider font-semibold text-terracotta">
+                    {outlet.city}
+                  </span>
+                  {outlet.isWholesaleHub && (
+                    <span class="text-[10px] uppercase tracking-wider font-semibold text-saffron-text">
+                      Main Shop &amp; Bulk Hub
+                    </span>
+                  )}
+                </div>
+                <p class="font-serif text-base font-semibold text-espresso group-hover:text-terracotta mt-1">
                   {outlet.area}
                 </p>
-                {outlet.isWholesaleHub && (
-                  <span class="inline-block mt-1 text-[10px] uppercase tracking-wider font-semibold text-saffron-text">
-                    Main Retail &amp; Wholesale Hub
-                  </span>
-                )}
               </div>
               <p class="text-xs text-bark tabular-nums">
                 Open till {outlet.closingTime}
@@ -259,21 +264,21 @@ const craftPillars = [
         </div>
       </div>
 
-      <!-- Hairline-Bordered B2B Catering Callout Strip -->
+      <!-- Hairline-Bordered Wedding & Bulk Callout Strip -->
       <div class="border border-hairline bg-sand p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="space-y-2 max-w-2xl">
           <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold">
-            Weddings, Functions &amp; Trade Supply
+            Weddings, Parties &amp; Bulk Orders
           </p>
           <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-espresso">
-            Planning a Wedding or Event in Surat?
+            Planning a Wedding or Event in Surat or Vadodara?
           </h2>
           <p class="text-sm text-bark leading-relaxed">
-            Book a live matka and roll-cut counter for receptions, order dry-ice celebration boxes, or arrange wholesale crate dispatches directly from our Aai Mata Chowk hub.
+            Book a live matka kulfi stall for your wedding guests, order ice-packed gift boxes for family functions, or get regular bulk supply for your restaurant or sweet shop.
           </p>
         </div>
         <a href="/catering-wholesale" class="btn-primary shrink-0">
-          Explore Catering &amp; Wholesale
+          Book for Event or Bulk Order
         </a>
       </div>
     </div>

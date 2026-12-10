@@ -20,8 +20,8 @@ const currentPath =
 const navItems = [
   { label: 'Home', href: '/' },
   { label: 'Menu', href: '/menu' },
-  { label: 'Outlets', href: '/outlets' },
-  { label: 'Catering & Wholesale', href: '/catering-wholesale' },
+  { label: 'Our Shops', href: '/outlets' },
+  { label: 'Weddings & Bulk Orders', href: '/catering-wholesale' },
   { label: 'Our Story', href: '/about' },
 ];
 
@@ -67,7 +67,7 @@ const isActive = (href: string): boolean => {
             Shivraj Matka Kulfi
           </span>
           <span class="text-[11px] uppercase tracking-[0.18em] text-bark mt-1 tabular-nums">
-            Est. 1986 &middot; Surat, Gujarat
+            Since 1986 &middot; Surat &amp; Vadodara
           </span>
         </a>
 
@@ -95,7 +95,7 @@ const isActive = (href: string): boolean => {
         <!-- Primary Header CTA + Mobile Menu Trigger -->
         <div class="flex items-center gap-3">
           <a href="/outlets" class="btn-primary hidden sm:inline-flex">
-            Find Outlet
+            Find a Shop
           </a>
 
           <button
@@ -135,7 +135,7 @@ const isActive = (href: string): boolean => {
           <div class="flex flex-col leading-none">
             <span class="font-serif text-lg font-semibold text-espresso">Shivraj</span>
             <span class="text-[11px] uppercase tracking-[0.16em] text-bark mt-1 tabular-nums">
-              Est. 1986 &middot; Surat
+              Since 1986 &middot; Gujarat
             </span>
           </div>
           <button
@@ -188,10 +188,10 @@ const isActive = (href: string): boolean => {
 
         <div class="p-5 border-t border-hairline bg-sand space-y-3">
           <a href="/outlets" class="btn-primary w-full text-center">
-            Find Outlet
+            Find a Shop
           </a>
           <p class="text-xs text-bark leading-relaxed tabular-nums">
-            Open daily across Surat &middot; Up to 1:00 AM
+            Open daily in Surat &amp; Vadodara &middot; Up to 1:00 AM
           </p>
         </div>
       </aside>
@@ -213,11 +213,11 @@ const isActive = (href: string): boolean => {
                 Shivraj Matka Kulfi
               </p>
               <p class="text-xs uppercase tracking-[0.18em] text-terracotta font-semibold mt-1 tabular-nums">
-                Crafted in Surat Since 1986
+                Serving Surat &amp; Vadodara Since 1986
               </p>
             </div>
             <p class="text-sm text-bark leading-relaxed max-w-sm">
-              Handcrafted matka kulfi, roll-cut medallions, and Punjabi stick kulfis made daily from slow-reduced pure buffalo milk, Kashmiri saffron, and roasted nuts.
+              Fresh matka kulfi, roll-cut slices, and stick kulfis made daily from slow-cooked buffalo milk, real Kashmiri saffron, and roasted nuts.
             </p>
             <div class="pt-1">
               <a
@@ -243,10 +243,10 @@ const isActive = (href: string): boolean => {
             </div>
           </div>
 
-          <!-- Surat Branch Summary -->
+          <!-- Surat & Vadodara Branch Summary -->
           <div class="md:col-span-5">
             <h2 class="font-serif text-base font-semibold text-espresso mb-3">
-              Surat Branches
+              Our Shops (Surat &amp; Vadodara)
             </h2>
             <ul class="divide-y divide-hairline border-t border-b border-hairline">
               {SURAT_OUTLETS.map((branch) => (
@@ -290,10 +290,10 @@ const isActive = (href: string): boolean => {
         <!-- Legal, FSSAI & Origin Line -->
         <div class="pt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-bark">
           <p class="tabular-nums">
-            &copy; 1986–2026 Shivraj Matka Kulfi, Surat, Gujarat. All rights reserved.
+            &copy; 1986 to 2026 Shivraj Matka Kulfi, Gujarat. All rights reserved.
           </p>
           <p class="tabular-nums">
-            FSSAI Reg. No. 10724XXXXXXXXX (Placeholder) &middot; Pure Dairy Craft
+            FSSAI Reg. No. 10724XXXXXXXXX &middot; Pure Buffalo Milk Craft
           </p>
         </div>
       </div>
